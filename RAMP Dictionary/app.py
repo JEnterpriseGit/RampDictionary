@@ -64,8 +64,12 @@ if not st.session_state.authenticated:
 # LOAD DATA
 # =====================================
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
 df = pd.read_excel(
-    "Ramp Reports Dictionary.xlsx",
+    BASE_DIR / "Ramp Reports Dictionary.xlsx",
     sheet_name="Reports"
 )
 
